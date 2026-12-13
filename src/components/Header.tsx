@@ -29,9 +29,9 @@ export default function Header({ shop }: { shop: ShopConfig }) {
             </span>
           </div>
           <p className="max-w-prose text-pretty font-body text-body-md text-on-surface-variant">{shop.tagline}</p>
-          <span className="font-body text-body-sm tabular-nums text-on-surface-variant">
+          {/* <span className="font-body text-body-sm tabular-nums text-on-surface-variant">
             {shop.hours.map((h) => `${h.days} ${h.open}–${h.close}`).join(' · ')} · Sun Closed
-          </span>
+          </span> */}
         </div>
         <div className="flex shrink-0 items-center gap-gutter-sm">
           <a href={`tel:${shop.phoneNumber.replace(/\s/g, '')}`} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-outline-strong bg-surface-container px-5 py-2.5 text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">

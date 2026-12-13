@@ -1,42 +1,39 @@
 import Image from 'next/image';
-import {
-  Cake, CakeSlice, Candy, Citrus, Cookie, Croissant, CupSoda, Donut, Gift, GlassWater,
-  Milk, Minus, Package, Pizza, Plus, Sandwich, UtensilsCrossed, type LucideIcon,
-} from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import type { MenuItem } from '@/types/menu';
 import { formatCurrency } from '@/utils/formatCurrency';
 
-// Per-item icons (keyed by item id in src/data/menu.ts)
-const itemIcons: Record<string, LucideIcon> = {
-  'combo-pie': Pizza,
-  'combo-vetkoek': Sandwich,
-  'combo-sausage': Croissant,
-  'pastry-doughnut': Donut,
-  'pastry-koeksisters': Cookie,
-  'pastry-peppermint': CakeSlice,
-  'pastry-muffin': Cake,
-  'sweet-coconut': Candy,
-  'sweet-fudge': Cookie,
-  'sweet-milktart': Milk,
-  'drink-fizzy': CupSoda,
-  'drink-water': GlassWater,
-  'drink-juice': Citrus,
-  'share-sweets': Gift,
-  'share-pastry': Package,
+// Emoji per item (keyed by item id in src/data/menu.ts)
+const itemEmoji: Record<string, string> = {
+  'combo-pie': '🥧',
+  'combo-vetkoek': '🥙',
+  'combo-sausage': '🥐',
+  'pastry-doughnut': '🍩',
+  'pastry-koeksisters': '🥨',
+  'pastry-peppermint': '🍰',
+  'pastry-muffin': '🧁',
+  'sweet-coconut': '🥥',
+  'sweet-fudge': '🍫',
+  'sweet-milktart': '🍮',
+  'drink-fizzy': '🥤',
+  'drink-water': '💧',
+  'drink-juice': '🧃',
+  'share-sweets': '🍬',
+  'share-pastry': '🧺',
 };
 
-// Fallback by category, so a new item added later still gets an icon
-const categoryIcons: Record<MenuItem['category'], LucideIcon> = {
-  combos: Sandwich,
-  pastries: Cake,
-  sweets: Candy,
-  drinks: CupSoda,
-  'share-packs': Gift,
+// Fallback by category, so a new item added later still gets an emoji
+const categoryEmoji: Record<MenuItem['category'], string> = {
+  combos: '🍽️',
+  pastries: '🍰',
+  sweets: '🍬',
+  drinks: '🥤',
+  'share-packs': '🎁',
 };
 
 export default function MenuItemCard({ item, quantity, onQty }: { item: MenuItem; quantity: number; onQty: (n: number) => void }) {
   const active = quantity > 0;
-  const Icon = itemIcons[item.id] ?? categoryIcons[item.category] ?? UtensilsCrossed;
+  const emoji = itemEmoji[item.id] ?? categoryEmoji[item.category] ?? '🍽️';
 
   return (
     <article className={`flex h-full flex-col justify-between gap-gutter-md rounded-lg p-gutter-lg transition-colors duration-state-change ${item.isAvailable ? 'bg-surface-container' : 'bg-surface-container-low'} ${active ? 'border-2 border-primary' : 'border border-outline'}`}>
@@ -44,8 +41,8 @@ export default function MenuItemCard({ item, quantity, onQty }: { item: MenuItem
         {item.imageUrl ? (
           <Image src={item.imageUrl} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 rounded-md object-cover" />
         ) : (
-          <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-md ${item.isAvailable ? 'bg-primary-container text-on-primary-container' : 'bg-outline text-on-surface-variant'}`} aria-hidden>
-            <Icon size={28} strokeWidth={1.75} />
+          <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-3xl leading-none ${item.isAvailable ? 'bg-primary-container' : 'bg-outline opacity-60 grayscale'}`} aria-hidden>
+            {emoji}
           </div>
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
